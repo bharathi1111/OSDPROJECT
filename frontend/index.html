@@ -1,0 +1,62 @@
+<!--
+Frontend single-page application for the Scam SMS Detector.
+--> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scam SMS Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="user-header">
+            <span id="userDisplay"></span>
+            <button id="logoutBtn" onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+        
+        <header class="header">
+            <div>
+                <h1>Scam SMS Detector</h1>
+                <p>Paste any SMS message and get an instant scam risk assessment.</p>
+            </div>
+        </header>
+
+        <main>
+            <section class="card input-card">
+                <h2>Check a Message</h2>
+                <textarea id="smsInput" placeholder="Paste SMS text here..."></textarea>
+                <button id="checkBtn" onclick="checkSMS()">Check Message</button>
+            </section>
+
+            <section id="resultCard" class="card hidden">
+                <h2 id="verdict"></h2>
+                <div class="result-details">
+                    <div>
+                        <span class="label">Score</span>
+                        <p id="score"></p>
+                    </div>
+                    <div>
+                        <span class="label">Red Flags</span>
+                        <ul id="redFlags"></ul>
+                    </div>
+                </div>
+                <div class="api-scores">
+                    <h3>Perspective API Scores</h3>
+                    <p>Toxicity: <span id="toxicityScore"></span></p>
+                    <p>Spam: <span id="spamScore"></span></p>
+                    <p>Threat: <span id="threatScore"></span></p>
+                </div>
+            </section>
+
+            <section class="card history-card">
+                <h2>Recent Scan History</h2>
+                <div id="historyList" class="history-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
